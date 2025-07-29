@@ -12,7 +12,7 @@
 **/
 import alias from '@rollup/plugin-alias';
 import typescript from 'rollup-plugin-typescript2';
-import { terser } from 'rollup-plugin-terser';
+import terser from '@rollup/plugin-terser';
 import json from '@rollup/plugin-json';
 import nodeResolve from '@rollup/plugin-node-resolve';
 import commonjs from '@rollup/plugin-commonjs';
@@ -58,6 +58,8 @@ export default [
             typescript({
                 tsconfig: "tsconfig.json",
                 sourceMap: true,
+                exclude: "node_modules/**",
+                clean: true
             }),
             replace({
                 'process.env.NODE_ENV': JSON.stringify('production'),
