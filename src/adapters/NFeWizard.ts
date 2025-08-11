@@ -132,7 +132,12 @@ export default class NFeWizard implements NFeWizardImpl {
     async NFCE_GerarDanfe(data: NFEGerarDanfeProps) {
         return await this.nfeWizardService.NFCE_GerarDanfe(data);
     }
-
+   /**
+     * CC-e PDF
+     */
+    async NFE_GerarCCePDF(data: any) {
+        return await this.nfeWizardService.NFE_GerarCCePDF(data);
+    }
     /**
      * Método para envio de e-mail
      * @param {EmailParams} mailParams - Mensagem de texto (aceita html)

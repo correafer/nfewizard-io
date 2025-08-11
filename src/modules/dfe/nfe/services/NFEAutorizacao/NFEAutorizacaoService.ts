@@ -213,6 +213,16 @@ class NFEAutorizacaoService extends BaseNFE implements NFEAutorizacaoServiceImpl
     
 
     const sequencia = `${cUF}${anoMes}${docParaChave}${mod}${String(serie).padStart(3, '0')}${String(nNF).padStart(9, '0')}${tpEmis}${cNFParsed}`;
+console.log("--- DEBUG CHAVE NFE COMPONENTES ---");
+console.log(`cUF: '${cUF}', Length: ${String(cUF).length} (Expected: 2)`);
+console.log(`anoMes: '${anoMes}', Length: ${String(anoMes).length} (Expected: 4)`);
+console.log(`docParaChave (CNPJ): '${docParaChave}', Length: ${String(docParaChave).length} (Expected: 14)`);
+console.log(`mod: '${mod}', Length: ${String(mod).length} (Expected: 2)`);
+console.log(`serie (padded): '${String(serie).padStart(3, '0')}', Length: ${String(serie).padStart(3, '0').length} (Expected: 3)`);
+console.log(`nNF (padded): '${String(nNF).padStart(9, '0')}', Length: ${String(nNF).padStart(9, '0').length} (Expected: 9)`);
+console.log(`tpEmis: '${tpEmis}', Length: ${String(tpEmis).length} (Expected: 1)`);
+console.log(`cNFParsed (cNF): '${cNFParsed}', Length: ${String(cNFParsed).length} (Expected: 8)`);
+console.log("--- FIM DEBUG ---");
 
    if (sequencia.length !== 43) {
       throw new Error(`Erro interno na formação da sequência da chave NFe (comprimento ${sequencia.length}).`);

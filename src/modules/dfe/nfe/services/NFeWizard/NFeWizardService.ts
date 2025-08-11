@@ -60,6 +60,8 @@ import NFEDistribuicaoDFePorNSUService from '../NFEDistribuicaoDFe/NFEDistribuic
 import NFEDistribuicaoDFePorChaveService from '../NFEDistribuicaoDFe/NFEDistribuicaoDFePorChave';
 import NFEInutilizacaoService from '../NFEInutilizacao/NFEInutilizacaoService';
 import NFCEAutorizacaoService from '@Modules/dfe/nfce/services/NFCEAutorizacao/NFCEAutorizacaoService';
+import NFEGerarCCePDF from '@Modules/dfe/danfe/NFEGerarDanfe/NFEGerarCCePDF';
+import { NFECCeGerador } from '@Types/NFECCeGerador';
 
 class NFeWizardService implements NFeWizardServiceImpl {
     private config: NFeWizardProps = {} as NFeWizardProps;
@@ -403,6 +405,26 @@ class NFeWizardService implements NFeWizardServiceImpl {
     /**
      * DANFE
      */
+    
+    async NFE_GerarCCePDF(data: NFECCeGerador) {
+        try {
+            const { dfe: { exibirMarcaDaguaDanfe } } = this.environment.getConfig();
+            const distribuicaoDFe = new NFEGerarCCePDF(data);
+            const response = await distribuicaoDFe.generatePDF(exibirMarcaDaguaDanfe);
+
+           if (typeof response === 'object' && response !== null && 'message' in response) {
+    console.log(response.message); // Agora o TS sabe que tem message
+} else if (typeof response === 'string') {
+    console.log('Retorno é uma string base64');
+} else if (Buffer.isBuffer(response)) {
+    console.log('Retorno é um Buffer');
+}
+
+            return response
+        } catch (error: any) {
+            throw new Error(`NFE_GerarDanfe: ${error.message}`)
+        }
+    }
     async NFE_GerarDanfe(data: NFEGerarDanfeProps) {
         try {
             const { dfe: { exibirMarcaDaguaDanfe } } = this.environment.getConfig();
@@ -422,6 +444,7 @@ class NFeWizardService implements NFeWizardServiceImpl {
             throw new Error(`NFE_GerarDanfe: ${error.message}`)
         }
     }
+    
     async NFCE_GerarDanfe(data: NFEGerarDanfeProps) {
         try {
             const { dfe: { exibirMarcaDaguaDanfe } } = this.environment.getConfig();

@@ -51,6 +51,9 @@ export interface NFeWizardServiceImpl {
     NFE_GerarDanfe(data: NFEGerarDanfeProps): Promise<
         string | Buffer | { message: string; success: boolean; outputPath?: string }
     >;
+    NFE_GerarCCePDF(data: NFEGerarDanfeProps): Promise<
+        string | Buffer | { message: string; success: boolean; outputPath?: string }
+    >;
     NFCE_GerarDanfe(data: NFEGerarDanfeProps): Promise<{
         message: string;
         success: boolean;
